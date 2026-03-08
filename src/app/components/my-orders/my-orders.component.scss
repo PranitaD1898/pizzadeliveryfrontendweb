@@ -1,0 +1,125 @@
+// 1. Define Variables at the very top
+$primary-red: #d32f2f;
+$gold-bg: #fff9e6;
+$text-main: #2d2d2d;
+$shadow-soft: 0 4px 15px rgba(0,0,0,0.05);
+
+// 2. Global Reset for this page
+.page-content {
+  padding-top: 90px; 
+  background: #fcfaf8;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// 3. Header & Grid
+.header-flex {
+  margin-bottom: 30px;
+  .main-title { font-size: 1.8rem; color: $text-main; margin-bottom: 5px; }
+  .subtitle { color: #888; font-size: 0.9rem; }
+}
+
+.orders-grid {
+  display: grid;
+  gap: 25px;
+  // Responsive Grid: 1 col on mobile, 2 on tablet, 3 on desktop
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+// 4. Modern Order Card
+.order-card-v2 {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover { 
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  .card-status-strip {
+    padding: 10px 15px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: right;
+    letter-spacing: 1px;
+    background: #f5f5f5;
+    
+    // Status Logic Colors
+    &.placed { background: #e3f2fd; color: #1976d2; }
+    &.delivered { background: #e8f5e9; color: #2e7d32; }
+    &.preparing { background: #fff3e0; color: #ef6c00; }
+    &.cancelled { background: #ffebee; color: #d32f2f; }
+  }
+
+  .card-body { padding: 20px; }
+}
+
+.order-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  .id-tag { font-weight: 700; color: $text-main; font-size: 0.95rem; }
+  .date-tag { font-size: 0.8rem; color: #aaa; }
+}
+
+.items-list {
+  border-top: 1px dashed #eee;
+  border-bottom: 1px dashed #eee;
+  padding: 15px 0;
+  margin-bottom: 15px;
+
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    .name { font-weight: 500; color: #555; }
+    // FIX: Using the variable clearly here
+    .qty { color: $primary-red; font-weight: 700; } 
+  }
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .total-section {
+    label { display: block; font-size: 0.7rem; color: #aaa; text-transform: uppercase; }
+    .price { font-size: 1.3rem; font-weight: 800; color: $text-main; }
+  }
+}
+
+.track-btn {
+  background: #f8f9fa;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  &:hover { background: $primary-red; color: white; border-color: $primary-red; }
+}
+
+// 5. Empty State
+.empty-state-v2 {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  .empty-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+  h3 { font-size: 1.5rem; color: #333; margin-bottom: 10px; }
+  p { color: #888; margin-bottom: 25px; }
+}

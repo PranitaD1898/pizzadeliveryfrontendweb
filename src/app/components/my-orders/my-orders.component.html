@@ -1,0 +1,70 @@
+<header class="navbar">
+    <div class="nav-container">
+      <div class="logo" routerLink="/shopping">🍕 PizzaSwift</div>
+      <div class="nav-right">
+        <div class="nav-item" routerLink="/shopping">
+          <div class="icon-bg red">🏠</div>
+          <span>Menu</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <div class="page-content">
+    <div class="container">
+      <div class="header-flex">
+        <h1 class="main-title">My Orders 📦</h1>
+        <p class="subtitle" *ngIf="mobileNumber">Showing history for: {{ mobileNumber }}</p>
+      </div>
+  
+      <div class="orders-content">
+        @if (isLoading) {
+          <div class="status-message">
+            <div class="spinner"></div>
+            <p>Searching the kitchen...</p>
+          </div>
+        } @else {
+          <div class="orders-grid">
+            @for (order of allOrders; track order._id) {
+              <div class="order-card-v2">
+                <div class="card-status-strip" [ngClass]="order.orderStatus?.toLowerCase()">
+                  {{ order.orderStatus | titlecase }}
+                </div>
+                
+                <div class="card-body">
+                  <div class="order-meta">
+                    <span class="id-tag">ID: #{{ order._id | slice:-6 }}</span>
+                    <span class="date-tag">{{ order.createdAt | date:'mediumDate' }}</span>
+                  </div>
+  
+                  <div class="items-list">
+                    @for (item of order.itemList; track $index) {
+                      <div class="item-row">
+                        <span class="name">{{ item.pizzaName }}</span>
+                        <span class="qty">x{{ item.quantity }}</span>
+                      </div>
+                    }
+                  </div>
+  
+                  <div class="card-footer">
+                    <div class="total-section">
+                      <label>Amount Paid</label>
+                      <span class="price">₹{{ order.cartValue }}</span>
+                    </div>
+                    <button class="track-btn">Track Order</button>
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <div class="empty-state-v2">
+                <div class="empty-icon">🍕</div>
+                <h3>No Orders Found</h3>
+                <p>Looks like you haven't ordered anything yet.</p>
+                <button class="add-btn" routerLink="/shopping">Order Now</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>

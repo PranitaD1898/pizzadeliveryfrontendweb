@@ -1,31 +1,54 @@
-<div class="cart-icon-container" (click)="goToCart()">
-    <span class="cart-emoji">🛒</span>
-    <span class="badge" *ngIf="totalCartCount > 0">{{ totalCartCount }}</span>
-  </div>
-  
-  <div class="container">
-    <h1>Select Your Pizza</h1>
-    
-    <div class="pizza-grid">
-      <div class="customer-card" *ngFor="let pizza of pizzas">
-        <img [src]="pizza.imageUrl" [alt]="pizza.pizzaName">
-        
-        <div class="info">
-          <h3>{{ pizza.pizzaName }}</h3>
-          <p class="price">₹{{ pizza.pizzaPrice }}</p>
+<header class="navbar">
+    <div class="nav-container">
+      <div class="logo">🍕 PizzaSwift</div>
+      
+      <div class="nav-right">
+        <div class="nav-item" (click)="goToOrders()">
+          <div class="icon-bg gold">📦</div>
+          <span>Orders</span>
         </div>
-  
-        <div class="actions">
-          <button class="btn-add" *ngIf="!cart[pizza._id]" (click)="addToCart(pizza)">
-            ADD
-          </button>
-  
-          <div class="counter-box" *ngIf="cart[pizza._id]">
-            <button (click)="decrement(pizza._id)">-</button>
-            <span class="count">{{ cart[pizza._id] }}</span>
-            <button (click)="increment(pizza._id)">+</button>
+        <div class="nav-item" (click)="goToCart()">
+          <div class="icon-bg red">
+            🛒
+            <span class="badge" *ngIf="totalCartCount > 0">{{ totalCartCount }}</span>
           </div>
+          <span>Cart</span>
         </div>
       </div>
     </div>
-  </div>
+  </header>
+  
+  <main class="page-content">
+    <div class="container">
+      <h1 class="main-title">Select Your Pizza</h1>
+      
+      <div class="pizza-grid">
+        @for (pizza of pizzas; track pizza._id) {
+          <div class="pizza-card">
+            <div class="pizza-img-wrapper">
+              <img [src]="pizza.imageUrl" [alt]="pizza.pizzaName">
+            </div>
+            
+            <div class="pizza-info">
+              <h3>{{ pizza.pizzaName }}</h3>
+              <div class="bottom-row">
+                <span class="price">₹{{ pizza.pizzaPrice }}</span>
+                
+                <div class="action-zone">
+                  <button class="add-btn" *ngIf="!cart[pizza._id]" (click)="addToCart(pizza)">
+                    ADD
+                  </button>
+          
+                  <div class="qty-selector" *ngIf="cart[pizza._id]">
+                    <button (click)="decrement(pizza._id)">−</button>
+                    <span class="qty">{{ cart[pizza._id] }}</span>
+                    <button (click)="increment(pizza._id)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </main>

@@ -16,4 +16,9 @@ export const routes: Routes = [
         loadComponent: () => import('./components/login/login.component')
             .then(m => m.LoginComponent)
     },
+    {
+        path:"my-orders",
+        loadComponent: () => import('./components/my-orders/my-orders.component')
+            .then(m => m.MyOrdersComponent)
+},
 ];

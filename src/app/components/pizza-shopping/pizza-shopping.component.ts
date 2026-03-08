@@ -83,4 +83,9 @@ decrement(pizza: any) {
   goToCart() {
     this.router.navigate(['/cart']);
   }
+
+  goToOrders() {
+    // Navigate to your new separate orders page
+    this.router.navigate(['/my-orders']);
+  }
 }
