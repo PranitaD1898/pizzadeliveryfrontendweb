@@ -7,27 +7,35 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  private baseUrl = 'http://localhost:5000/api/users';
+  // Update this to match your backend port
+  private baseUrl = 'http://localhost:5000/api/customerDetails'; 
 
   constructor(private http: HttpClient, private localStorage: LocalStorageService) {}
 
-  // Save user data (usually called after Login/Signup)
+  // 1. SIGNUP -> Maps to your /saveCustomerdetails
+  signup(userData: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/saveCustomerdetails`, userData);
+  }
+
+  // 2. LOGIN -> Logic for finding a customer
+  // Note: Since your routes don't have a specific '/login', 
+  // you likely use getCustomerdetailsbyId or a custom search in the controller.
+  login(credentials: any): Observable<any> {
+    // Usually, login is a specialized POST request
+    return this.http.post(`${this.baseUrl}/loginCustomer`, credentials);
+  }
+
+  // 3. PERSISTENCE: Save user session locally
   saveUserDetails(userData: any): void {
     this.localStorage.setItem('user_session', userData);
   }
 
-  // Get current logged-in user from local storage
   getLoggedInUser(): any {
     return this.localStorage.getItem('user_session');
   }
 
-  // API Call: Fetch full user profile from Backend by Email/Login
-  getUserProfile(loginId: string): Observable<any> {
-    return this.http.post(`${this.baseUrl}/getUserDetails`, { loginId });
-  }
-
   logout(): void {
     this.localStorage.removeItem('user_session');
-    this.localStorage.removeItem('pizza_cart'); // Optional: clear cart on logout
+    this.localStorage.removeItem('pizza_cart');
   }
 }

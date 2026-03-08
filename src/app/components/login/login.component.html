@@ -1,1 +1,48 @@
-<p>login works!</p>
+<div class="login-container">
+    <div class="login-card">
+      <div class="logo-section">
+        <span class="pizza-icon">🍕</span>
+        <h1>Pizza Express</h1>
+        <p>{{ isLoginView ? 'Login to your account' : 'Create a new account' }}</p>
+      </div>
+  
+      <form (ngSubmit)="handleAuth()">
+        
+        <div class="form-group" *ngIf="!isLoginView">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="formData.customerName" name="customerName" placeholder="Enter your name" required>
+        </div>
+  
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="number" [(ngModel)]="formData.mobileNumber" name="mobileNumber" placeholder="9876543210" required>
+        </div>
+  
+        <div class="form-group" *ngIf="!isLoginView">
+          <label>Delivery Address</label>
+          <textarea [(ngModel)]="formData.address" name="address" placeholder="House No, Building, Area..." required></textarea>
+        </div>
+  
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" [(ngModel)]="formData.password" name="password" placeholder="••••••••" required>
+        </div>
+  
+        <div class="form-group" *ngIf="!isLoginView">
+          <label>Confirm Password</label>
+          <input type="password" [(ngModel)]="formData.confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+        </div>
+  
+        <button type="submit" class="btn-submit">
+          {{ isLoginView ? 'Login' : 'Sign Up' }}
+        </button>
+      </form>
+  
+      <div class="toggle-footer">
+        <p>
+          {{ isLoginView ? "Don't have an account?" : "Already have an account?" }}
+          <span (click)="toggleView()">{{ isLoginView ? 'Register' : 'Login' }}</span>
+        </p>
+      </div>
+    </div>
+  </div>

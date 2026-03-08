@@ -55,4 +55,9 @@ export class CartComponent implements OnInit {
       this.router.navigate(['/login']);
     }
   }
+
+  goToLogin() {
+    console.log("Navigating to login...");
+    this.router.navigate(['/login']);
+  }
 }

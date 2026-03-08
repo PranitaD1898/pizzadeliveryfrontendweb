@@ -1,46 +1,46 @@
 <div class="cart-container">
-    <h1>Your Pizza Cart 🍕</h1>
-  
-    <div *ngIf="cartItems.length === 0" class="empty-cart">
-      <p>Your cart is empty!</p>
-      <button routerLink="/shopping">Go Back to Menu</button>
-    </div>
-  
-    <div class="cart-content" *ngIf="cartItems.length > 0">
-      <div class="item-card" *ngFor="let item of cartItems">
-        <img [src]="item.imageUrl" [alt]="item.pizzaName">
-        
-        <div class="item-details">
-          <h3>{{ item.pizzaName }} ({{ item.size }})</h3>
-          <p>Price: ₹{{ item.pizzaPrice }}</p>
-        </div>
-  
-        <div class="quantity-controls">
-          <button (click)="decrement(item)">-</button>
-          <span>{{ item.quantity }}</span>
-          <button (click)="increment(item)">+</button>
-        </div>
-  
-        <div class="subtotal">
-          ₹{{ item.pizzaPrice * item.quantity }}
-        </div>
+  <h1>Your Pizza Cart 🍕</h1>
+
+  <div *ngIf="cartItems.length === 0" class="empty-cart">
+    <p>Your cart is empty!</p>
+    <button routerLink="/shopping">Go Back to Menu</button>
+  </div>
+
+  <div class="cart-content" *ngIf="cartItems.length > 0">
+    <div class="item-card" *ngFor="let item of cartItems">
+      <img [src]="item.imageUrl" [alt]="item.pizzaName">
+      
+      <div class="item-details">
+        <h3>{{ item.pizzaName }} ({{ item.size }})</h3>
+        <p>Price: ₹{{ item.pizzaPrice }}</p>
       </div>
-  
-      <div class="cart-summary">
-        <div class="total-row">
-          <span>Total Amount:</span>
-          <span class="total-price">₹{{ totalPrice }}</span>
-        </div>
-  
-        <div class="actions">
-          <button *ngIf="!isLoggedIn" class="btn-login" routerLink="/login">
+
+      <div class="quantity-controls">
+        <button (click)="decrement(item)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increment(item)">+</button>
+      </div>
+
+      <div class="subtotal">
+        ₹{{ item.pizzaPrice * item.quantity }}
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="total-row">
+        <span>Total Amount:</span>
+        <span class="total-price">₹{{ totalPrice }}</span>
+      </div>
+
+      <div class="actions">
+        <button *ngIf="!isLoggedIn" class="btn-login" (click)="goToLogin()">
             Login to Order
           </button>
-          
-          <button *ngIf="isLoggedIn" class="btn-pay" (click)='onCheckout()'>
-            Make Payment
-          </button>
-        </div>
+        
+        <button *ngIf="isLoggedIn" class="btn-pay" (click)='onCheckout()'>
+          Make Payment
+        </button>
       </div>
     </div>
   </div>
+</div>
