@@ -1,0 +1,123 @@
+.cart-icon-container {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    font-size: 30px;
+    cursor: pointer;
+    background: white;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+  
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #e74c3c;
+      color: white;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+  }
+  
+  .pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .customer-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 15px;
+  
+    img { width: 100%; height: 180px; object-fit: cover; }
+    
+    .btn-add {
+      background: #ff6347;
+      color: white;
+      border: none;
+      padding: 8px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  }
+  
+  .counter-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    width: fit-content;
+    margin: 0 auto;
+  
+    button {
+      background: none;
+      border: none;
+      font-size: 20px;
+      padding: 5px 15px;
+      cursor: pointer;
+      color: #ff6347;
+      font-weight: bold;
+      &:hover { background: #eee; }
+    }
+  
+    .count {
+      font-weight: bold;
+      min-width: 20px;
+    }
+  }
+
+  .cart-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #27ae60; // Green color for "Go to Cart"
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.2s;
+  
+    &:hover {
+      transform: scale(1.05);
+    }
+  
+    .cart-icon {
+      position: relative;
+      font-size: 24px;
+  
+      .badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #e74c3c; // Red badge
+        color: white;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+    }
+  
+    .cart-text {
+      font-weight: bold;
+      font-size: 16px;
+    }
+  }

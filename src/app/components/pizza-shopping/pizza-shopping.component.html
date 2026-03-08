@@ -1,0 +1,31 @@
+<div class="cart-icon-container" (click)="goToCart()">
+    <span class="cart-emoji">🛒</span>
+    <span class="badge" *ngIf="totalCartCount > 0">{{ totalCartCount }}</span>
+  </div>
+  
+  <div class="container">
+    <h1>Select Your Pizza</h1>
+    
+    <div class="pizza-grid">
+      <div class="customer-card" *ngFor="let pizza of pizzas">
+        <img [src]="pizza.imageUrl" [alt]="pizza.pizzaName">
+        
+        <div class="info">
+          <h3>{{ pizza.pizzaName }}</h3>
+          <p class="price">₹{{ pizza.pizzaPrice }}</p>
+        </div>
+  
+        <div class="actions">
+          <button class="btn-add" *ngIf="!cart[pizza._id]" (click)="addToCart(pizza)">
+            ADD
+          </button>
+  
+          <div class="counter-box" *ngIf="cart[pizza._id]">
+            <button (click)="decrement(pizza._id)">-</button>
+            <span class="count">{{ cart[pizza._id] }}</span>
+            <button (click)="increment(pizza._id)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
