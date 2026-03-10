@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { LocalStorageService } from './localstorage.service';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-  // Update this to match your backend port
-  private baseUrl = 'http://localhost:5000/api/customerDetails'; 
+  private baseUrl = `${environment.apiUrl}/api/customerDetails`;
 
   constructor(private http: HttpClient, private localStorage: LocalStorageService) {}
 
